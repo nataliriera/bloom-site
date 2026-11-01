@@ -395,8 +395,8 @@ export default function Faq() {
             <Link to="/contact" className="bloom-btn bloom-btn--ink">
               Request a Quote
             </Link>
-            <Link to="/styling#pricing" className="bloom-btn bloom-btn--line">
-              See Pricing
+            <Link to="/gallery" className="bloom-btn bloom-btn--line">
+              See Flower Wall Prices
             </Link>
           </div>
         </div>

@@ -28,7 +28,7 @@ export default function App() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/styling" element={<Styling />} />
-          <Route path="/pricing" element={<Navigate to="/styling#pricing" replace />} />
+          <Route path="/pricing" element={<Navigate to="/gallery" replace />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/about" element={<About />} />
           <Route path="/events" element={<Events />} />

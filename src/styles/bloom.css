@@ -344,6 +344,70 @@ body {
   align-self: flex-start;
 }
 
+/* Beauty of faux florals (Styling) */
+.bloom-faux-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 40px;
+  margin-top: 8px;
+}
+
+.bloom-faux-card {
+  max-width: 320px;
+}
+
+.bloom-faux-card__mark {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--bloom-gold);
+  margin-bottom: 20px;
+}
+
+.bloom-faux-card__title {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.2;
+  color: var(--bloom-ink);
+  margin: 0 0 12px;
+}
+
+.bloom-faux-card .bloom-text {
+  max-width: none;
+}
+
+.bloom-faux-close {
+  margin: 48px 0 0;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.4;
+  color: var(--bloom-ink);
+  max-width: 520px;
+}
+
+.bloom-faux-more {
+  margin: 36px 0 0;
+}
+
+.bloom-faux-more a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bloom-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(198, 164, 106, 0.7);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.bloom-faux-more a:hover {
+  color: var(--bloom-gold-hover);
+  border-color: var(--bloom-gold);
+}
+
 /* Editorial numbered service list (Styling) */
 .bloom-service-list {
   list-style: none;
@@ -358,6 +422,10 @@ body {
   align-items: center;
   padding: 36px 0;
   border-top: 1px solid rgba(26, 22, 18, 0.1);
+}
+
+.bloom-service-row--text {
+  grid-template-columns: 72px 1fr;
 }
 
 .bloom-service-row:last-child {
@@ -406,7 +474,13 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .bloom-service-row {
+  .bloom-faux-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .bloom-service-row,
+  .bloom-service-row--text {
     grid-template-columns: 48px 1fr;
     gap: 16px 20px;
     padding: 28px 0;

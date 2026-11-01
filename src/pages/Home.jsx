@@ -8,7 +8,10 @@ import {
   googleProfileUrl,
   reviewSummary,
 } from "../data/reviews.js";
-import { BloomCtaBand } from "../components/BloomLayout.jsx";
+import {
+  BloomCtaBand,
+  BloomSectionHead,
+} from "../components/BloomLayout.jsx";
 
 import aboutSetup from "../assets/about-setup.png";
 import whiteGarden from "../assets/walls/white-garden.jpg";
@@ -51,6 +54,40 @@ const homepageReviews = [
   reviews.find((r) => r.name === "Anna Poulton"),
   reviews.find((r) => r.name === "Amanda Nethero"),
 ].filter(Boolean);
+
+const stylingPreview = [
+  {
+    title: "Ceremony Florals",
+    body: "Statement floral designs for meaningful moments.",
+  },
+  {
+    title: "Faux Floral Arrangements",
+    body: "Lush arrangements in timeless colors and styles.",
+  },
+  {
+    title: "Centerpieces & Table Décor",
+    body: "Elegant details for beautifully styled tables.",
+  },
+  {
+    title: "Draping & Backdrops",
+    body: "Soft, romantic designs for your event space.",
+  },
+];
+
+const fauxBenefits = [
+  {
+    title: "Beautiful Value",
+    body: "A lush floral look without sourcing every bloom fresh.",
+  },
+  {
+    title: "Lasting Beauty",
+    body: "Beautiful from the first photo to the last dance.",
+  },
+  {
+    title: "Timeless Style",
+    body: "Thoughtfully designed colors and styles for your celebration.",
+  },
+];
 
 function Stars({ count = 5 }) {
   return (
@@ -110,14 +147,14 @@ function InstagramFeed() {
   }, []);
 
   if (posts === null) {
-    return (
+  return (
       <div className="hp-ig__grid" aria-busy="true" aria-label="Loading Instagram posts">
         {igFallbacks.map((_, i) => (
           <div key={i} className="hp-ig__skeleton" />
         ))}
-      </div>
-    );
-  }
+    </div>
+  );
+}
 
   const tiles =
     posts.length > 0
@@ -378,6 +415,47 @@ export default function Home() {
           margin: 88px 0 0;
         }
 
+        /* EVENT STYLING PREVIEW */
+        .hp-styling {
+          padding: 88px 0;
+        }
+        .hp-styling__head {
+          max-width: 560px;
+          margin-bottom: 40px;
+        }
+        .hp-styling__grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 36px 56px;
+          max-width: 900px;
+        }
+        .hp-styling__item h3 {
+          font-family: 'Cormorant Garamond', serif;
+          font-weight: 300;
+          font-size: clamp(24px, 2.6vw, 30px);
+          line-height: 1.2;
+          margin: 0 0 10px;
+          color: var(--ink);
+        }
+        .hp-styling__item p {
+          margin: 0;
+          font-size: 15px;
+          line-height: 1.65;
+          color: var(--soft);
+          max-width: 360px;
+        }
+        .hp-styling__item::before {
+          content: "";
+          display: block;
+          width: 28px;
+          height: 1px;
+          background: var(--gold);
+          margin-bottom: 18px;
+        }
+        .hp-styling__cta {
+          margin-top: 44px;
+        }
+
         /* PORTFOLIO */
         .hp-work {
           padding: 88px 0;
@@ -555,6 +633,10 @@ export default function Home() {
             grid-template-columns: 1fr;
             gap: 36px;
           }
+          .hp-styling__grid {
+            grid-template-columns: 1fr;
+            gap: 32px;
+          }
           .hp-intro__media {
             aspect-ratio: 16 / 10;
             max-height: 380px;
@@ -583,7 +665,7 @@ export default function Home() {
             padding: 16px 0;
             font-size: 12px;
           }
-          .hp-intro, .hp-work, .hp-reviews { padding: 64px 0; }
+          .hp-intro, .hp-styling, .hp-work, .hp-reviews { padding: 64px 0; }
           .hp-ig { padding: 80px 0; }
           .hp-intro__rule { margin-top: 64px; }
           .hp-cta { padding-bottom: 72px; }
@@ -628,7 +710,7 @@ export default function Home() {
       <aside className="hp-banner">
         <Link to="/styling">
           <span className="hp-banner__mark">New</span>
-          <span>The Full Bloom Setup: full ceremony styling from $995</span>
+          <span>Discover Bloom&apos;s Floral &amp; Event Styling Services</span>
         </Link>
       </aside>
 
@@ -659,7 +741,59 @@ export default function Home() {
               />
             </div>
           </div>
-          <hr className="hp-intro__rule" />
+        </div>
+      </section>
+
+      {/* 2b. EVENT STYLING PREVIEW */}
+      <section className="hp-styling" aria-label="Event styling services">
+        <div className="hp-wrap">
+          <div className="hp-styling__head">
+            <p className="hp-label">Beyond Flower Walls</p>
+            <h2 className="hp-h2">Beautiful Details, Thoughtfully Styled</h2>
+            <p className="hp-text">
+              From romantic ceremony florals to elegant reception décor, discover
+              the ways Bloom can bring your celebration together.
+            </p>
+          </div>
+          <div className="hp-styling__grid">
+            {stylingPreview.map((item) => (
+              <article key={item.title} className="hp-styling__item">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="hp-styling__cta">
+            <Link to="/styling" className="hp-btn hp-btn--gold">
+              Explore Event Styling
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 2c. WHY CHOOSE FAUX FLORALS */}
+      <section
+        className="bloom-section bloom-section--deep"
+        aria-label="The beauty of faux florals"
+      >
+        <div className="bloom-wrap">
+          <BloomSectionHead
+            label="Why Choose Faux Florals"
+            title="The Beauty of Faux Florals"
+            text="All the romance of beautiful blooms, with thoughtful benefits for your celebration."
+          />
+          <div className="bloom-faux-grid">
+            {fauxBenefits.map((item) => (
+              <article key={item.title} className="bloom-faux-card">
+                <span className="bloom-faux-card__mark" aria-hidden="true" />
+                <h3 className="bloom-faux-card__title">{item.title}</h3>
+                <p className="bloom-text">{item.body}</p>
+              </article>
+            ))}
+          </div>
+          <p className="bloom-faux-more">
+            <Link to="/styling">Learn More About Our Floral Styling</Link>
+          </p>
         </div>
       </section>
 
@@ -670,20 +804,20 @@ export default function Home() {
             <p className="hp-label">Portfolio</p>
             <h2 className="hp-h2">Recent Work</h2>
             <p className="hp-text">Real events, real spaces, styled by Bloom.</p>
-          </div>
+                  </div>
           <div className="hp-work__grid">
             {portfolioPreview.map((item) => (
               <Link to="/portfolio" key={item.alt} aria-label={item.alt}>
                 <img src={item.src} alt={item.alt} loading="lazy" />
-              </Link>
-            ))}
-          </div>
+                  </Link>
+          ))}
+        </div>
           <div className="hp-work__cta">
             <Link to="/portfolio" className="hp-btn hp-btn--gold">
               View Full Portfolio
-            </Link>
+              </Link>
+            </div>
           </div>
-        </div>
       </section>
 
       {/* 4. INSTAGRAM — Behold JSON feed + photo fallback while media proxy is down */}
@@ -694,8 +828,8 @@ export default function Home() {
             <h2 className="hp-h2">@bloomflowerwallrentals</h2>
             <p className="hp-text">
               Latest posts from Bloom: real installs and event moments.
-            </p>
-          </div>
+                  </p>
+                </div>
           <div className="hp-ig__cta">
             <a
               href={IG_PROFILE}
@@ -705,7 +839,7 @@ export default function Home() {
             >
               Follow @bloomflowerwallrentals
             </a>
-          </div>
+            </div>
           <InstagramFeed />
         </div>
       </section>
@@ -714,21 +848,21 @@ export default function Home() {
       <section className="hp-reviews">
         <div className="hp-wrap">
           <div className="hp-reviews__head">
-            <div>
+              <div>
               <p className="hp-label">Google Reviews</p>
               <h2 className="hp-h2">What clients say</h2>
-            </div>
+              </div>
             <div className="hp-reviews__meta">
               <Stars count={reviewSummary.rating} />
               <span>{reviewSummary.label}</span>
             </div>
-          </div>
+        </div>
           <div className="hp-reviews__grid">
             {homepageReviews.map((r) => (
               <article className="hp-review" key={r.name}>
                 <div className="hp-review__source">
                   <Stars count={r.rating} /> Google
-                </div>
+        </div>
                 <blockquote>
                   “
                   {r.text.length > 220
@@ -741,13 +875,13 @@ export default function Home() {
                   {r.event ? ` · ${r.event}` : ""}
                 </cite>
               </article>
-            ))}
-          </div>
+                  ))}
+                </div>
           <div className="hp-reviews__cta">
             <a
               href={googleProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+                target="_blank"
+                rel="noopener noreferrer"
               className="hp-btn hp-btn--line"
             >
               See all reviews on Google

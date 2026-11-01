@@ -12,7 +12,7 @@ const primary = [
 ];
 
 const secondary = [
-  { to: "/styling#pricing", label: "Pricing" },
+  { to: "/gallery", label: "Pricing" },
   { to: "/faq", label: "FAQ" },
   { to: "/events", label: "Events" },
   { to: "/service-areas", label: "Service Areas" },
@@ -170,7 +170,7 @@ export default function Footer() {
               <a href="mailto:info@bloomflowerwallrentals.com">
                 info@bloomflowerwallrentals.com
               </a>
-              <a href="tel:+18633355022">(863) 335-5022</a>
+              <a href="tel:+13056139217">(305) 613-9217</a>
               <div className="bfoot__social">
                 <a
                   href="https://www.instagram.com/bloomflowerwallrentals/"

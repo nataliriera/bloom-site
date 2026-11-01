@@ -3,6 +3,29 @@ import { Link } from "react-router-dom";
 
 const FORM_ENDPOINT = "https://formspree.io/f/xkozjrka";
 
+const SERVICE_OPTIONS = [
+  "Flower Wall",
+  "The Full Bloom Setup",
+  "The Full Bloom Setup + Flower Wall",
+  "Ceremony Floral Styling",
+  "Faux Floral Arrangements",
+  "Centerpieces & Table Décor",
+  "Draping & Styled Backdrops",
+  "Custom Signage & LED",
+  "Full Event Styling",
+  "Not Sure Yet",
+];
+
+const BUDGET_OPTIONS = [
+  "Under $500",
+  "$500–$1,000",
+  "$1,000–$2,000",
+  "$2,000–$3,500",
+  "$3,500–$5,000",
+  "$5,000+",
+  "Not sure yet",
+];
+
 const initial = {
   name: "",
   email: "",
@@ -11,7 +34,8 @@ const initial = {
   eventDate: "",
   location: "",
   setupType: "",
-  serviceOption: "",
+  services: [],
+  decorBudget: "",
   message: "",
   _gotcha: "",
 };
@@ -121,6 +145,15 @@ export default function Contact() {
       setErrors((p) => ({ ...p, [name]: validate(name, next) }));
   }
 
+  function toggleService(option) {
+    setForm((p) => {
+      const selected = p.services.includes(option)
+        ? p.services.filter((s) => s !== option)
+        : [...p.services, option];
+      return { ...p, services: selected };
+    });
+  }
+
   function handleBlur(e) {
     const { name, value } = e.target;
     setTouched((p) => ({ ...p, [name]: true }));
@@ -168,7 +201,19 @@ export default function Contact() {
           eventDate: form.eventDate,
           location: form.location,
           setupType: form.setupType || "Not specified",
-          serviceOption: form.serviceOption || "Not specified",
+          // Keep serviceOption for Formspree compatibility; join all selections
+          serviceOption:
+            form.services.length > 0
+              ? form.services.join(", ")
+              : "Not specified",
+          servicesInterested:
+            form.services.length > 0
+              ? form.services.map((s) => `• ${s}`).join("\n")
+              : "Not specified",
+          estimatedDecorBudget: form.decorBudget
+            ? `Estimated Décor Budget: ${form.decorBudget}`
+            : "Estimated Décor Budget: Not provided",
+          decorBudget: form.decorBudget || "Not provided",
           message: form.message,
           _subject: "New quote request: Bloom Flower Wall Rentals",
           _gotcha: form._gotcha,
@@ -228,10 +273,83 @@ export default function Contact() {
           background: #fff;
           color: var(--bloom-ink);
         }
+        .contact-services {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px 24px;
+          margin-top: 6px;
+        }
+        .contact-services__hint {
+          margin: 0 0 16px;
+          font-size: 13px;
+          line-height: 1.5;
+          color: var(--bloom-mute);
+        }
+        .contact-check {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          margin: 0;
+          padding: 4px 0;
+          cursor: pointer;
+          font-size: 15px;
+          line-height: 1.45;
+          color: var(--bloom-ink);
+          font-weight: 400;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .contact-check input {
+          position: absolute;
+          opacity: 0;
+          width: 1px;
+          height: 1px;
+          pointer-events: none;
+        }
+        .contact-check__box {
+          flex-shrink: 0;
+          width: 22px;
+          height: 22px;
+          margin-top: 0;
+          border: 1.5px solid rgba(26, 22, 18, 0.35);
+          background: #fff;
+          display: grid;
+          place-items: center;
+          transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .contact-check__box::after {
+          content: "";
+          width: 10px;
+          height: 10px;
+          background: var(--bloom-gold);
+          opacity: 0;
+          transform: scale(0.55);
+          transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        .contact-check input:checked + .contact-check__box {
+          border-color: var(--bloom-gold);
+          background: rgba(198, 164, 106, 0.08);
+        }
+        .contact-check input:checked + .contact-check__box::after {
+          opacity: 1;
+          transform: scale(1);
+        }
+        .contact-check input:focus-visible + .contact-check__box {
+          outline: 2px solid var(--bloom-gold);
+          outline-offset: 2px;
+        }
+        .contact-check:hover .contact-check__box {
+          border-color: var(--bloom-ink);
+        }
+        .contact-check:hover {
+          color: var(--bloom-dark);
+        }
         @media (max-width: 860px) {
           .contact-layout {
             grid-template-columns: 1fr;
             gap: 40px;
+          }
+          .contact-services {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>
@@ -267,10 +385,10 @@ export default function Contact() {
                 </a>
               </p>
               <p>
-                <a href="tel:+18633355022">(863) 335-5022</a>
+                <a href="tel:+13056139217">(305) 613-9217</a>
               </p>
               <p>
-                <Link to="/styling#pricing">View starting prices →</Link>
+                <Link to="/gallery">View flower wall prices →</Link>
               </p>
             </div>
           </aside>
@@ -383,7 +501,7 @@ export default function Contact() {
                         required
                         autoComplete="tel"
                         inputMode="tel"
-                        placeholder="(863) 000-0000"
+                        placeholder="(305) 000-0000"
                         aria-required="true"
                         aria-invalid={!!err("phone")}
                       />
@@ -456,23 +574,62 @@ export default function Contact() {
                       </select>
                     </Field>
 
-                    <Field id="f-serviceOption" label="Service Interest">
+                    <div className="bloom-field bloom-field--full">
+                      <label id="f-services-label">
+                        Which services are you interested in?
+                      </label>
+                      <p className="contact-services__hint">
+                        Select all that apply.
+                      </p>
+                      <div
+                        className="contact-services"
+                        role="group"
+                        aria-labelledby="f-services-label"
+                      >
+                        {SERVICE_OPTIONS.map((option) => {
+                          const id = `service-${option
+                            .toLowerCase()
+                            .replace(/[^a-z0-9]+/g, "-")}`;
+                          const checked = form.services.includes(option);
+                          return (
+                            <label key={option} className="contact-check" htmlFor={id}>
+                              <input
+                                id={id}
+                                type="checkbox"
+                                name="services"
+                                value={option}
+                                checked={checked}
+                                onChange={() => toggleService(option)}
+                              />
+                              <span className="contact-check__box" aria-hidden="true" />
+                              <span>{option}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <Field
+                      id="f-decorBudget"
+                      label="Estimated Décor Budget (Optional)"
+                      full
+                    >
+                      <p className="contact-services__hint">
+                        This helps us recommend options that fit your vision and
+                        budget.
+                      </p>
                       <select
-                        id="f-serviceOption"
-                        name="serviceOption"
-                        value={form.serviceOption}
+                        id="f-decorBudget"
+                        name="decorBudget"
+                        value={form.decorBudget}
                         onChange={updateField}
                       >
-                        <option value="">Select one…</option>
-                        <option>Flower Wall</option>
-                        <option>The Full Bloom Setup — $995</option>
-                        <option>The Full Bloom Setup + Flower Wall — $1,295</option>
-                        <option>Floral Styling</option>
-                        <option>Custom Backdrop</option>
-                        <option>Draping</option>
-                        <option>Signage</option>
-                        <option>Corporate / Branded Event</option>
-                        <option>Not Sure Yet</option>
+                        <option value="">Select a budget range…</option>
+                        {BUDGET_OPTIONS.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
                       </select>
                     </Field>
 
