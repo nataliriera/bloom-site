@@ -24,19 +24,16 @@ import fallIntoWellness from "../assets/events/fall-into-wellness-setup.jpg";
 import summerSoiree from "../assets/home/summer-soiree.jpg";
 import tropicalBigelows from "../assets/portfolio/tropical-oasis-2.jpg";
 import helloGorgeous from "../assets/portfolio/enchanted-6.jpg";
-import floralPillars from "../assets/home/floral-pillars.jpg";
-import fullBloomSetup from "../assets/home/full-bloom-setup.jpg";
 
 const BEHOLD_FEED_ID = "qDJTl17ooRzEHgeQ0dBq";
 const IG_PROFILE = "https://www.instagram.com/bloomflowerwallrentals/";
 
+/** Verified Bloom event installs only — no studio/product mockups */
 const portfolioPreview = [
   { src: fallIntoWellness, alt: "Fall into Wellness White Garden backdrop with floral arrangements" },
   { src: summerSoiree, alt: "Summer Soirée colorful flower wall" },
   { src: tropicalBigelows, alt: "Tropical greenery wall sweetheart table for The Bigelows" },
   { src: helloGorgeous, alt: "Hello Gorgeous neon flower wall with styled table" },
-  { src: floralPillars, alt: "Tall blush and white faux-floral pillar arrangements" },
-  { src: fullBloomSetup, alt: "Ivory crossed-drape backdrop with tall floral arrangements" },
 ];
 
 /** Local photos used if Behold media URLs fail */
