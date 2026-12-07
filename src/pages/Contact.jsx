@@ -26,6 +26,8 @@ const BUDGET_OPTIONS = [
   "Not sure yet",
 ];
 
+const CONTACT_METHOD_OPTIONS = ["Text", "Call", "Email"];
+
 const initial = {
   name: "",
   email: "",
@@ -34,6 +36,7 @@ const initial = {
   eventDate: "",
   location: "",
   setupType: "",
+  preferredContact: "",
   services: [],
   decorBudget: "",
   message: "",
@@ -89,6 +92,8 @@ const REQUIRED = [
   "eventType",
   "eventDate",
   "location",
+  "setupType",
+  "preferredContact",
   "message",
 ];
 
@@ -200,7 +205,8 @@ export default function Contact() {
           eventType: form.eventType,
           eventDate: form.eventDate,
           location: form.location,
-          setupType: form.setupType || "Not specified",
+          setupType: form.setupType,
+          preferredContact: form.preferredContact,
           // Keep serviceOption for Formspree compatibility; join all selections
           serviceOption:
             form.services.length > 0
@@ -508,6 +514,31 @@ export default function Contact() {
                     </Field>
 
                     <Field
+                      id="f-preferredContact"
+                      label="Preferred Contact Method"
+                      required
+                      error={err("preferredContact")}
+                    >
+                      <select
+                        id="f-preferredContact"
+                        name="preferredContact"
+                        value={form.preferredContact}
+                        onChange={updateField}
+                        onBlur={handleBlur}
+                        required
+                        aria-required="true"
+                        aria-invalid={!!err("preferredContact")}
+                      >
+                        <option value="">Select one…</option>
+                        {CONTACT_METHOD_OPTIONS.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+
+                    <Field
                       id="f-eventDate"
                       label="Event Date"
                       required
@@ -633,12 +664,21 @@ export default function Contact() {
                       </select>
                     </Field>
 
-                    <Field id="f-setupType" label="Indoor / Outdoor">
+                    <Field
+                      id="f-setupType"
+                      label="Indoor / Outdoor"
+                      required
+                      error={err("setupType")}
+                    >
                       <select
                         id="f-setupType"
                         name="setupType"
                         value={form.setupType}
                         onChange={updateField}
+                        onBlur={handleBlur}
+                        required
+                        aria-required="true"
+                        aria-invalid={!!err("setupType")}
                       >
                         <option value="">Select one…</option>
                         <option>Indoor</option>
